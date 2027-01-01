@@ -15,6 +15,7 @@ const emit = defineEmits(['pinjam', 'kembali'])
 <template>
   <article class="kartu" :class="{ habis: tersedia === 0 }">
     <span class="kode">{{ kode }}</span>
+    <span class="kondisi" :class="kondisi"> {{ kondisi }} </span>
     <h3>{{ nama }}</h3>
 
     <p>
@@ -26,7 +27,6 @@ const emit = defineEmits(['pinjam', 'kembali'])
     <button :disabled="tersedia === 0" @click="emit('pinjam', kode)">Pinjam 1 unit</button>
     <button :disabled="tersedia >= total" @click="emit('kembali', kode)">Kembalikan 1 unit</button>
   </article>
-  <span class="kondisi" :class="kondisi"> {{ kondisi }} </span>
 </template>
 
 <style scoped>
@@ -44,6 +44,7 @@ const emit = defineEmits(['pinjam', 'kembali'])
 .kode {
   font-size: 12px;
   color: #64748b;
+  margin-right: 8px;
 }
 
 h3 {
@@ -57,6 +58,7 @@ h3 {
 
 button {
   margin-top: 8px;
+  margin-right: 8px;
   padding: 8px 12px;
   border: 0;
   border-radius: 8px;
@@ -71,7 +73,6 @@ button:disabled {
 }
 .kondisi {
   display: inline-block;
-  margin-top: 8px;
   padding: 4px 8px;
   border-radius: 6px;
   font-size: 12px;
