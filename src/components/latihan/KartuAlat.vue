@@ -5,10 +5,11 @@ defineProps({
   nama: { type: String, required: true },
   tersedia: { type: Number, default: 0 },
   total: { type: Number, default: 0 },
+  kondisi: { type: String, default: 'baik' },
 })
 
 // Emit: cara komponen anak memberi tahu induknya
-const emit = defineEmits(['pinjam'])
+const emit = defineEmits(['pinjam', 'kembali'])
 </script>
 
 <template>
@@ -23,7 +24,9 @@ const emit = defineEmits(['pinjam'])
     <p v-if="tersedia === 0" class="label-habis">Stok habis</p>
 
     <button :disabled="tersedia === 0" @click="emit('pinjam', kode)">Pinjam 1 unit</button>
+    <button :disabled="tersedia >= total" @click="emit('kembali', kode)">Kembalikan 1 unit</button>
   </article>
+  <span class="kondisi" :class="kondisi"> {{ kondisi }} </span>
 </template>
 
 <style scoped>
@@ -65,5 +68,27 @@ button {
 button:disabled {
   background: #94a3b8;
   cursor: not-allowed;
+}
+.kondisi {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.baik {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.rusak_ringan {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.rusak_berat {
+  background: #fee2e2;
+  color: #991b1b;
 }
 </style>

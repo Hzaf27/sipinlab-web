@@ -14,24 +14,28 @@ const daftarAlat = ref([
     nama: 'Mikroskop Binokuler',
     tersedia: 8,
     total: 10,
+    kondisi: 'baik',
   },
   {
     kode: 'UKR-001',
     nama: 'Timbangan Analitik',
     tersedia: 1,
     total: 3,
+    kondisi: 'rusak_ringan',
   },
   {
     kode: 'ELK-001',
     nama: 'Multimeter Digital',
     tersedia: 17,
     total: 20,
+    kondisi: 'rusak_berat',
   },
   {
     kode: 'PMN-002',
     nama: 'Oven Laboratorium',
     tersedia: 0,
     total: 2,
+    kondisi: 'baik',
   },
 ])
 
@@ -53,8 +57,14 @@ function pinjam(kode) {
     alat.tersedia--
   }
 }
-</script>
 
+function kembalikan(kode) {
+  const alat = daftarAlat.value.find((a) => a.kode === kode)
+  if (alat && alat.tersedia < alat.total) {
+    alat.tersedia++
+  }
+}
+</script>
 <template>
   <main class="wadah">
     <h1>{{ judul }}</h1>
@@ -68,7 +78,13 @@ function pinjam(kode) {
     <p class="ketikan">Anda mengetik: "{{ kataKunci }}"</p>
 
     <div class="grid">
-      <KartuAlat v-for="alat in alatTampil" :key="alat.kode" v-bind="alat" @pinjam="pinjam" />
+      <KartuAlat
+        v-for="alat in alatTampil"
+        :key="alat.kode"
+        v-bind="alat"
+        @pinjam="pinjam"
+        @kembali="kembalikan"
+      />
     </div>
 
     <p v-if="alatTampil.length === 0">Alat tidak ditemukan.</p>
